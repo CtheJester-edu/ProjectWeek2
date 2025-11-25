@@ -44,8 +44,8 @@ class Settings:
 
         #Alien Settings
         self.alien_file = Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
-        self.alien_w = 60
-        self.alien_h = 60
+        self.alien_w = 40
+        self.alien_h = 40
         self.sprinter_file = Path.cwd() / 'Assets' / 'images' / 'Asteroid Brown.png'
 
         #Extra Fleet Settings
