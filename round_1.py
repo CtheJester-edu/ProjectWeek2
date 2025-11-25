@@ -8,7 +8,12 @@ if TYPE_CHECKING:
 
 class Round1(Sprite):
 
+    """Keeps track of round specific functions"""
+
     def __init__(self, game:'AlienInvasion'):
+        
+        """Initializes all of the settings and variables needed"""
+
         super().__init__()
 
         self.screen = game.screen
@@ -29,8 +34,14 @@ class Round1(Sprite):
         self.y = float(self.rect.y)
 
     def update(self):
+        
+        """Moves the round up the screen"""
+
         self.y -= self.settings.round_speed
         self.rect.y = self.y
 
     def draw_round(self):
+        
+        """Update the round to its new position"""
+
         self.screen.blit(self.image, self.rect)

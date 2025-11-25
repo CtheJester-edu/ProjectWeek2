@@ -7,7 +7,12 @@ if TYPE_CHECKING:
 
 class Sprinter(Sprite):
 
+    """Establishes and manages the sprinter aliens"""
+
     def __init__(self, fleet:'AlienFleet', x: float, y: float):
+        
+        """Initializes the sprinter alien and sets up all needed variables"""
+
         super().__init__()
 
         self.screen = fleet.game.screen
@@ -28,14 +33,21 @@ class Sprinter(Sprite):
 
     def update(self):
         
+        """Moves the sprinter. They move straight down"""
 
         self.y += self.settings.sprinter_speed
         
         self.rect.y = self.y
 
     def check_edges(self):
+        
+        """Keeps these alien in the boundaries"""
+
         return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
 
 
     def draw_alien(self):
+
+        """Draws these special aliens to the screen"""
+
         self.screen.blit(self.image, self.rect)

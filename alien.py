@@ -7,7 +7,12 @@ if TYPE_CHECKING:
 
 class Alien(Sprite):
 
+    """Takes care of a few things that need to be managed for each individual alien"""
+
     def __init__(self, fleet:'AlienFleet', x: float, y: float):
+        
+        """This function sets up the intitial settings for the alien fleet and renames some classes"""
+
         super().__init__()
 
         self.screen = fleet.game.screen
@@ -27,6 +32,8 @@ class Alien(Sprite):
         self.x = float(self.rect.x)
 
     def update(self):
+
+        """Updates the possition of the alien"""
         
         #if self.check_edges():
             #self.settings.fleet_direction *= (-1)
@@ -37,8 +44,14 @@ class Alien(Sprite):
         self.rect.y = self.y
 
     def check_edges(self):
+
+        """Checks if this alien is touching the edge of the screen"""
+
         return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
 
 
     def draw_alien(self):
+        
+        """"Redraws the alien at its new position"""
+
         self.screen.blit(self.image, self.rect)

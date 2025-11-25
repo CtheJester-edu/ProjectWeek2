@@ -3,6 +3,11 @@ from pathlib import Path
 class Settings:
     
     def __init__(self):
+
+        """
+        Establishes many different game settings. 
+        Comments next to each block tell you what is in that section of code.
+        """
         
         #Basic Game Settings
         self.name: str = "Alien Invasion"

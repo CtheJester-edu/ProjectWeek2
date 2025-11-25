@@ -9,7 +9,16 @@ from time import sleep
 
 class AlienInvasion:
 
+    """This code runs the main game loop"""
+
     def __init__(self):
+        
+        """
+        Initializes all of the main game stats and settings
+        Establishes the sound settings
+        Causes other games to initialize
+        """
+
         pygame.init()
         self.settings = Settings()
         self.game_stats = GameStats(self.settings.ship_lives)
@@ -38,6 +47,14 @@ class AlienInvasion:
         self.game_active = True
 
     def run_game(self):
+
+        """
+        The Main Game Loop 
+        Runs in three sections:
+        Check events
+        Update and check collisions
+        Update the screen
+        """
         # Game Loop etc.
         while self.running:
             self._check_events()
@@ -51,6 +68,14 @@ class AlienInvasion:
             self.clock.tick(self.settings.FPS)
 
     def _check_colissions(self):
+
+        """
+        Checks many collsions:
+        Ship to aliens - loose a life
+        cannon to alien - kill alien
+        round to alien - delete both
+        Check if aliens are gone - increment level
+        """
 
         #check collisions for ship
         if self.ship.check_collisions(self.alien_fleet.fleet) or self.ship.check_collisions(self.alien_fleet.special):
@@ -89,6 +114,9 @@ class AlienInvasion:
         pass
 
     def check_game_status(self):
+
+        """Resets after deaths and checks ship lives"""
+
         if self.game_stats.ship_lives > 0:
             self.game_stats.ship_lives -= 1
             self._reset_level()
@@ -98,6 +126,9 @@ class AlienInvasion:
       
 
     def _reset_level(self):
+
+        """Reset the current level by empting all sprite groups and recreate the alein fleeet"""
+
         self.ship.arsenal.main_gun.empty()
         self.ship.arsenal.cannon1.empty()
         self.ship.arsenal.cannon2.empty()
@@ -108,6 +139,9 @@ class AlienInvasion:
         pass
 
     def _update_screen(self):
+
+        """Redraws the screen updating all of the other sprite groups it then flips the display"""
+
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
         #self.alien.draw_alien()
@@ -117,6 +151,9 @@ class AlienInvasion:
 
 
     def _check_events(self):
+
+        """Checks events with seperate code for quiting, key ups, and key downs"""
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
@@ -129,6 +166,9 @@ class AlienInvasion:
 
 
     def _check_keydown_events(self, event):
+        
+        """Checks for all keydown events"""
+
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = True
         elif event.key == pygame.K_LEFT:
@@ -153,6 +193,9 @@ class AlienInvasion:
             sys.exit()
     
     def _check_keyup_events(self, event):
+
+        """Checks for all keyup events"""
+
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
